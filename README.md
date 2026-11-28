@@ -31,7 +31,9 @@ zvim
 Windows (PowerShell):
 ```powershell
 git clone https://github.com/BobcatStew0001/ZeasyVim $env:LOCALAPPDATA\zeasyvim
-Add-Content $PROFILE 'function zvim { $env:NVIM_APPNAME="zeasyvim"; nvim @args }'
+if (!(Test-Path $PROFILE)) { New-Item -Force $PROFILE | Out-Null }
+Add-Content $PROFILE 'function zvim { $env:NVIM_APPNAME="zeasyvim"; nvim @args; Remove-Item Env:NVIM_APPNAME }'
+. $PROFILE
 zvim
 ```
 
