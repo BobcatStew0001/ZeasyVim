@@ -62,15 +62,98 @@ Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 Run `zvim`. Plugins install first, then Mason installs pyright, ruff, lua-language-server, stylua and tree-sitter-cli (`:Mason` shows progress).
 When it is done, quit with `Space q q`, start `zvim` again and run `:checkhealth` to spot anything missing.
 
-## Install on macOS / Linux
+## Install on macOS
+
+Run these in **Terminal** (or iTerm2 / WezTerm / Ghostty).
+
+**1. Install the tools** with [Homebrew](https://brew.sh)
+
+```sh
+xcode-select --install   # C compiler (skip if already installed)
+brew install neovim git node ripgrep fd lazygit
+```
+
+**2. Install a Nerd Font**
+
+```sh
+brew install --cask font-jetbrains-mono-nerd-font
+```
+
+Then pick *JetBrainsMono Nerd Font* in your terminal's settings (Terminal: **Settings → Profiles → Text → Font**).
+
+**3. Clone the config**
 
 ```sh
 git clone https://github.com/BobcatStew0001/ZeasyVim ~/.config/zeasyvim
-echo 'alias zvim="NVIM_APPNAME=zeasyvim nvim"' >> ~/.zshrc   # or ~/.bashrc
-zvim
 ```
 
-Needs Neovim 0.11.2+, git, a C compiler, Node.js and a Nerd Font; ripgrep, fd and lazygit are recommended.
+**4. Add the `zvim` command** (macOS uses zsh by default)
+
+```sh
+echo 'alias zvim="NVIM_APPNAME=zeasyvim nvim"' >> ~/.zshrc
+source ~/.zshrc
+```
+
+**5. First launch:** run `zvim`, let plugins and Mason finish, quit with `Space q q`, start again and run `:checkhealth`.
+
+## Install on Linux
+
+Run these in your terminal. Neovim must be **0.11.2 or newer** (`nvim --version`); many distro packages are older, so the commands below use the official release where needed.
+
+**1. Install the tools**
+
+Ubuntu / Debian:
+
+```sh
+sudo apt update
+sudo apt install -y git build-essential curl unzip ripgrep fd-find nodejs npm
+# Neovim (official release, apt's version is often too old)
+curl -LO https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.tar.gz
+sudo rm -rf /opt/nvim && sudo tar -C /opt -xzf nvim-linux-x86_64.tar.gz
+sudo ln -sf /opt/nvim-linux-x86_64/bin/nvim /usr/local/bin/nvim
+```
+
+Fedora:
+
+```sh
+sudo dnf install -y neovim git gcc make curl unzip ripgrep fd-find nodejs lazygit
+```
+
+Arch:
+
+```sh
+sudo pacman -S --needed neovim git base-devel curl unzip ripgrep fd nodejs npm lazygit
+```
+
+lazygit on Ubuntu / Debian: see the [lazygit install page](https://github.com/jesseduffield/lazygit#installation) (optional, only needed for `Space g g`).
+
+**2. Install a Nerd Font**
+
+```sh
+mkdir -p ~/.local/share/fonts
+curl -LO https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip
+unzip -o JetBrainsMono.zip -d ~/.local/share/fonts/JetBrainsMono
+fc-cache -f
+```
+
+Then pick *JetBrainsMono Nerd Font* in your terminal's preferences.
+
+**3. Clone the config**
+
+```sh
+git clone https://github.com/BobcatStew0001/ZeasyVim ~/.config/zeasyvim
+```
+
+**4. Add the `zvim` command** (use `~/.bashrc` for bash, `~/.zshrc` for zsh)
+
+```sh
+echo 'alias zvim="NVIM_APPNAME=zeasyvim nvim"' >> ~/.bashrc
+source ~/.bashrc
+```
+
+**5. First launch:** run `zvim`, let plugins and Mason finish, quit with `Space q q`, start again and run `:checkhealth`.
+
+On macOS and Linux, pull updates with `cd ~/.config/zeasyvim && git pull`.
 
 ## Keeping machines in sync
 
