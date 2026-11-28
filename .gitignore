@@ -1,0 +1,3 @@
+# Neovim writes nothing else into the config folder, but keep editor junk out
+.DS_Store
+*.swp
