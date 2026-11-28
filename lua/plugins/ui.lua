@@ -155,6 +155,7 @@ return {
     event = "VeryLazy",
     dependencies = { "MunifTanjim/nui.nvim" },
     opts = {
+      notify = { enabled = false }, -- snacks.notifier owns pop-up notifications
       lsp = {
         override = {
           ["vim.lsp.util.convert_input_to_markdown_lines"] = true,
