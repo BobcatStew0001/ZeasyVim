@@ -11,9 +11,9 @@ It runs as its own app (`NVIM_APPNAME=zeasyvim`, started with `zvim`), so it nev
 | --- | --- |
 | Colors | tokyonight (moon), catppuccin as a spare, live picker with `Space u C` |
 | Look | ZeasyVim dashboard, bufferline tabs, lualine status bar, noice command line, indent guides |
-| Shortcuts | which-key hints, LazyVim-style Space groups, `jj` exits insert mode, `Ctrl+s` saves |
+| Shortcuts | which-key hints, LazyVim-style Space groups, `jj` exits insert mode, `Ctrl+s` saves, `Space h` returns to the dashboard |
 | Autocomplete | blink.cmp with snippets, docs popup and signature help |
-| Python | pyright (types, go to definition), ruff (lint, organize imports, format on save), venv picker |
+| Python | pyright (types, go to definition), ruff (lint, organize imports, format on save), venv picker, `Space r` saves and runs the file in a terminal split |
 | Files / search | snacks picker (fuzzy find, grep) and file explorer |
 | Git | gitsigns in the gutter, lazygit, git log / status pickers |
 | Extras | trouble problems panel, todo-comments, grug-far find & replace, flash jump, sessions |

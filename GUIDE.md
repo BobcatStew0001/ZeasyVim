@@ -33,6 +33,8 @@ Every shortcut below is defined in ZeasyVim's config; Space shortcuts are groupe
 | `<` / `>` (Visual) | Indent left / right, keeps selection |
 | `s` + 2 letters | Jump anywhere on screen (flash) |
 | `gcc` / `gc` (Visual) | Toggle comment on line / selection |
+| `Space r` | Save and run this Python file in a terminal split (`:q` closes it) |
+| `Space h` | Back to the dashboard (home screen) |
 | `Space q q` | Quit everything |
 
 ### Autocomplete (while typing)
@@ -185,7 +187,7 @@ Type these in Normal mode after `:` and press Enter.
 3. Write code with autocomplete (`Enter` accepts). `K` shows docs, `gd` jumps to a definition.
 4. Fix issues with `Space c a` (quick fix) and `Space c o` (organize imports).
 5. Save with `Ctrl+s`: ruff sorts imports and formats the file automatically.
-6. Run it in the terminal: `Ctrl+/`, then `python shop.py`.
+6. Run it with `Space r`: it saves and opens the output in a split at the bottom. Or use the terminal: `Ctrl+/`, then `python shop.py`.
 
 ## Customizing ZeasyVim
 
