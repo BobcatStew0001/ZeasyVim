@@ -11,6 +11,8 @@ return {
   {
     "folke/snacks.nvim",
     priority = 900,
+    lazy = false, -- must load at startup: `keys` below would otherwise make it lazy, and the
+    -- dashboard would then try to open on your first keypress (E565 error)
     opts = {
       bigfile = { enabled = true },
       dashboard = {

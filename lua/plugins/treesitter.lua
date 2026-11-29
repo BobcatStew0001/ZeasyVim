@@ -17,7 +17,13 @@ return {
           ts.install(missing)
         end
       end
-      install_missing()
+      -- Wait until startup (and the dashboard) has finished drawing, so install messages
+      -- can't collide with it (that collision caused E565 at startup).
+      vim.api.nvim_create_autocmd("User", {
+        pattern = "VeryLazy",
+        once = true,
+        callback = function() vim.schedule(install_missing) end,
+      })
       -- First launch on a new machine: Mason installs tree-sitter-cli in the background, then we retry
       vim.api.nvim_create_autocmd("User", { pattern = "MasonToolsUpdateCompleted", callback = install_missing })
 
