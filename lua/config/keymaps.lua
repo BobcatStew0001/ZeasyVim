@@ -50,6 +50,9 @@ map("n", "<leader>fn", "<cmd>enew<cr>", { desc = "New File" })
 map("n", "<leader>qq", "<cmd>qa<cr>", { desc = "Quit All" })
 map("n", "<leader>l", "<cmd>Lazy<cr>", { desc = "Lazy (plugins)" })
 
+-- Home: jump back to the start screen (snacks dashboard)
+map("n", "<leader>h", function() Snacks.dashboard() end, { desc = "Home (Dashboard)" })
+
 -- Diagnostics (errors / warnings)
 map("n", "<leader>cd", vim.diagnostic.open_float, { desc = "Line Diagnostics" })
 map("n", "]d", function() vim.diagnostic.jump({ count = 1, float = true }) end, { desc = "Next Diagnostic" })
