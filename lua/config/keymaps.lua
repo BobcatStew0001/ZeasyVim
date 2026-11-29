@@ -53,6 +53,28 @@ map("n", "<leader>l", "<cmd>Lazy<cr>", { desc = "Lazy (plugins)" })
 -- Home: jump back to the start screen (snacks dashboard)
 map("n", "<leader>h", function() Snacks.dashboard() end, { desc = "Home (Dashboard)" })
 
+-- Run: save the current Python file, then run it in a terminal split at the bottom.
+-- The split stays open after the script ends so you can read the output (:q closes it).
+-- Running again replaces the old split instead of stacking new ones.
+-- Uses Neovim's built-in terminal: snacks' auto_close = false made :qa hang.
+local run_buf
+map("n", "<leader>r", function()
+  if vim.bo.filetype ~= "python" then
+    vim.notify("Run only works on Python files", vim.log.levels.WARN)
+    return
+  end
+  vim.cmd("write")
+  local file = vim.fn.expand("%:p")
+  if run_buf and vim.api.nvim_buf_is_valid(run_buf) then
+    vim.api.nvim_buf_delete(run_buf, { force = true }) -- also closes its window
+  end
+  vim.cmd("botright split")
+  vim.cmd("resize " .. math.floor(vim.o.lines * 0.3))
+  vim.cmd("enew")
+  run_buf = vim.api.nvim_get_current_buf()
+  vim.fn.jobstart({ "python", file }, { term = true })
+end, { desc = "Run Python File" })
+
 -- Diagnostics (errors / warnings)
 map("n", "<leader>cd", vim.diagnostic.open_float, { desc = "Line Diagnostics" })
 map("n", "]d", function() vim.diagnostic.jump({ count = 1, float = true }) end, { desc = "Next Diagnostic" })
